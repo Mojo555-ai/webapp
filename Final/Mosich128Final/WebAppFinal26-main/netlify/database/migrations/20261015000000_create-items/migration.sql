@@ -3,5 +3,9 @@
 
 CREATE TABLE items (
   id    SERIAL PRIMARY KEY,
-  title TEXT NOT NULL
+  title TEXT NOT NULL,
+  artist TEXT NOT NULL,
+  song TEXT NOT NULL,
+  genre TEXT NOT NULL,
+  format TEXT NOT NULL
 );

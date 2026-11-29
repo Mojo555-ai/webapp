@@ -3,17 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Items</title>
+  <title>My Music Collection</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>My Items</h1>
+  <h1>Music Collection</h1>
 
-  <div class="add-box">
+  <!-- <div class="add-box">
     <input type="text" id="title-input" placeholder="Type a new item...">
     <button onclick="addItem()">Add</button>
-  </div>
+  </div> -->
 
+  <form class="add-box" id="music-form">
+
+    <label for="artist-input">Artist:</label>
+    <input type="text" id="artist-input" required>
+
+    <label for="title-input">Album:</label>
+    <input type="text" id="title-input" required>
+
+    <label for="song-input">Song:</label>
+    <input type="text" id="song-input" required>
+
+    <label for="genre-input">Genre:</label>
+    <input type="text" id="genre-input" required>
+
+    <label for="format-input">Format:</label>
+    <input type="text" id="format-input" required>
+
+    <button type="submit">Add</button>
   <ul id="item-list"></ul>
 
   <script src="app.js"></script>

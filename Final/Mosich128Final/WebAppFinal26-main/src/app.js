@@ -20,6 +20,10 @@ async function loadItems() {
     list.innerHTML += `
       <li>
         <span>${item.title}</span>
+        <span>${item.artist}</span>
+        <span>${item.song}</span>
+        <span>${item.genre}</span>
+        <span>${item.format}</span>
         <button onclick="editItem(${item.id})">Edit</button>
         <button onclick="deleteItem(${item.id})">Delete</button>
       </li>
@@ -30,20 +34,35 @@ async function loadItems() {
 
 // CREATE: add a new item using the text in the input box
 async function addItem() {
-  const input = document.getElementById("title-input");
-  const title = input.value;
+  // const input = document.getElementById("title-input");
+  // const title = input.value;
 
-  if (title === "") {
-    alert("Please type something first!");
+  const artist = document.getElementById("artist-input").value;
+  const title = document.getElementById("title-input").value;
+  const song = document.getElementById("song-input").value;
+  const genre = document.getElementById("genre-input").value;
+  const format = document.getElementById("format-input").value;
+
+  if (title === "" || artist === "" || song === "" || genre === "" || format === "") {
+    alert("Please fill in all fields!");
     return;
   }
 
   await fetch("/api/add-item", {
     method: "POST",
-    body: JSON.stringify({ title: title }),
+      body: JSON.stringify({ 
+      artist: artist,
+      title: title,
+      song: song,
+      genre: genre,
+      format: format
+    }),
   });
 
-  input.value = "";
+  // input.value = "";
+
+  document.getElementById("music-form").reset(); // Reset the form fields after submission
+
   loadItems();
 }
 
@@ -79,6 +98,10 @@ async function deleteItem(id) {
   loadItems();
 }
 
+  document.getElementById("music-form").addEventListener("submit", function (event) {
+    event.preventDefault(); // Prevent the form from submitting normally
+    addItem(); // Call the addItem function
+  });
 
 // Show the items as soon as the page opens
 loadItems();

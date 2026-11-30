@@ -37,3 +37,19 @@ li {
 li span {
   margin-right: 12px;
 }
+
+.add-box label {
+  display:block;
+  margin-top: 15px;
+  margin-bottom: 5px;
+}
+
+.add-box input {
+  width: 100%;
+  display: block;
+  box-sizing: border-box;
+}
+
+.add-box button {
+  margin-top: 20px;
+}

@@ -69,15 +69,26 @@ async function addItem() {
 
 // UPDATE: ask for a new title, then save it
 async function editItem(id) {
+  const newArtist = prompt("Enter the new artist:");
   const newTitle = prompt("Enter the new title:");
+  const newSong = prompt("Enter the new song:");
+  const newGenre = prompt("Enter the new genre:");
+  const newFormat = prompt("Enter the new format:");
 
-  if (newTitle === null || newTitle === "") {
+  if (!newArtist || !newTitle || !newSong || !newGenre || !newFormat) {
     return;
   }
 
   await fetch("/api/update-item", {
     method: "POST",
-    body: JSON.stringify({ id: id, title: newTitle }),
+    body: JSON.stringify({ 
+      id: id, 
+      title: newTitle,
+      artist: newArtist,
+      song: newSong,
+      genre: newGenre,
+      format: newFormat
+    }),
   });
 
   loadItems();

@@ -16,7 +16,52 @@ async function loadItems() {
   const list = document.getElementById("item-list");
   list.innerHTML = "";
 
+  const artistList = document.getElementById("artist-list");
+  artistList.innerHTML = "";
+
+  const albumList = document.getElementById("album-list");
+  albumList.innerHTML = "";
+
+  const songList = document.getElementById("song-list");
+  songList.innerHTML = "";
+
+  const genreList = document.getElementById("genre-list");
+  genreList.innerHTML = "";
+
+  const formatList = document.getElementById("format-list");
+  formatList.innerHTML = "";
+
   for (const item of items) {
+    artistList.innerHTML += `
+      <li>
+        <span>${item.artist}</span>
+      </li>
+    `;
+  
+    albumList.innerHTML += `
+      <li>
+        <span>${item.title}</span>
+      </li>
+    `;
+
+    songList.innerHTML += `
+      <li>
+        <span>${item.song}</span>
+      </li>
+    `;
+
+    genreList.innerHTML += `
+      <li>
+        <span>${item.genre}</span>
+      </li>
+    `;
+    
+    formatList.innerHTML += ` 
+      <li>
+        <span>${item.format}</span>
+      </li>
+    `;
+
     list.innerHTML += `
       <li>
         <span>${item.title}</span>

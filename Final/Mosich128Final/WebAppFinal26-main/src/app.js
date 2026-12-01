@@ -11,7 +11,19 @@
 // READ: get all the items from the server and show them on the page
 async function loadItems() {
   const response = await fetch("/api/get-items");
-  const items = await response.json();
+  let items = await response.json();
+
+  const searchInput = document.getElementById("search-input");
+  const searchTerm = searchInput.value.toLowerCase();
+
+  const genreFilter = document.getElementById("genre-filter").value.toLowerCase();
+  if (genreFilter) {
+    items = items.filter(item => item.genre.toLowerCase() === genreFilter);
+  }
+  const formatFilter = document.getElementById("format-filter").value.toLowerCase();
+  if (formatFilter) {
+    items = items.filter(item => item.format.toLowerCase() === formatFilter);
+  }
 
   const list = document.getElementById("item-list");
   list.innerHTML = "";
@@ -32,6 +44,15 @@ async function loadItems() {
   formatList.innerHTML = "";
 
   for (const item of items) {
+
+    if (!item.artist.toLowerCase().includes(searchTerm) &&
+        !item.title.toLowerCase().includes(searchTerm) &&
+        !item.song.toLowerCase().includes(searchTerm) &&
+        !item.genre.toLowerCase().includes(searchTerm) &&
+        !item.format.toLowerCase().includes(searchTerm)) {
+      continue; // Skip this item if it doesn't match the search term
+    }
+
     artistList.innerHTML += `
       <li>
         <span>${item.artist}</span>
@@ -158,6 +179,10 @@ async function deleteItem(id) {
     event.preventDefault(); // Prevent the form from submitting normally
     addItem(); // Call the addItem function
   });
+
+  document.getElementById("search-input").addEventListener("input", loadItems);
+  document.getElementById("genre-filter").addEventListener("change", loadItems);
+  document.getElementById("format-filter").addEventListener("change", loadItems);
 
 // Show the items as soon as the page opens
 loadItems();

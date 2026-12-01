@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Music Collection</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js"defer ></script>
+  <script src="app.js"defer></script>
 </head>
 <body>
   <h1>Music Collection</h1>
@@ -64,6 +64,30 @@
 
   <label for="search-input">Search:</label>
   <input type="text" id="search-input" placeholder="Search by artist, album, or song">
+
+  <label for="genre-filter">Filter by Genre:</label>
+  <select id="genre-filter">
+    <option value="">All Genres</option>
+    <option value="Rock">Rock</option>
+    <option value="Punk">Punk</option>
+    <option value="Hip-Hop">Hip-Hop</option>
+    <option value="Jazz">Jazz</option>
+    <option value="Classical">Classical</option>
+    <option value="Electronic">Electronic</option>
+    <option value="Country">Country</option>
+    <option value="Reggae">Reggae</option>
+    <option value="Blues">Blues</option>
+    <option value="Folk">Folk</option>
+  </select>
+
+  <label for="format-filter">Filter by Format:</label>
+  <select id="format-filter">
+    <option value="">All Formats</option>
+    <option value="Vinyl">Vinyl</option>
+    <option value="CD">CD</option>
+    <option value="Cassette">Cassette</option>
+    <option value="Digital">Digital</option>
+  </select>
 
   <!-- <section id="add-music">
     <h2>Add New Music</h2>

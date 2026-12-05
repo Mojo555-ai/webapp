@@ -3,7 +3,11 @@
 [build]
   # The folder that gets published as your website
   publish = "src"
-functions = "netlify/functions"
+
+[build.environment]
+  # Node.js version used for builds. Must be a plain version number
+  # (e.g. "24" or "24.11.0"); labels like "(LTS)" make the install step fail.
+  NODE_VERSION = "24"
 
 [functions]
   # The folder that holds your serverless functions (your "backend")
